@@ -39,6 +39,9 @@ public class Calculator {
     String operator = null;
     String B = null;
 
+    // Mathematical engine
+    private final CalculatorEngine engine = new CalculatorEngine();
+
     // Calculator initialization
     Calculator() {
 
@@ -105,13 +108,11 @@ public class Calculator {
                                 double numA = Double.parseDouble(A);
                                 double numB = Double.parseDouble(B);
 
-                                switch (operator) {
-                                    case "+" -> displayLabel.setText(removeZeroDecimal(numA + numB));
-                                    case "-" -> displayLabel.setText(removeZeroDecimal(numA - numB));
-                                    case "×" -> displayLabel.setText(removeZeroDecimal(numA * numB));
-                                    case "÷" -> displayLabel.setText(removeZeroDecimal(numA / numB));
-                                    default -> { } // No operation selected
-                                }
+                                // Calculate the result using the engine instance
+                                double result = engine.calculte(numA, operator, numB);
+
+                                displayLabel.setText(removeZeroDecimal(result));
+
                                 clearAll();
                             }
                         }
@@ -132,13 +133,13 @@ public class Calculator {
                         }
                         else if (buttonValue.equals("+/-")) {
                             double numDisplay = Double.parseDouble(displayLabel.getText());
-                            numDisplay *= -1;
-                            displayLabel.setText(removeZeroDecimal(numDisplay));
+                            double result = engine.changeSign(numDisplay);
+                            displayLabel.setText(removeZeroDecimal(result));
                         }
                         else if (buttonValue.equals("%")) {
                             double numDisplay = Double.parseDouble(displayLabel.getText());
-                            numDisplay /= 100;
-                            displayLabel.setText(removeZeroDecimal(numDisplay)); 
+                            double result = engine.percentage(numDisplay);
+                            displayLabel.setText(removeZeroDecimal(result));
                         }
                     }
                     else { // Digits or "."
@@ -158,7 +159,7 @@ public class Calculator {
                         // Implementation of the square root operation
                         else if (buttonValue.equals("√")) {
                             double number = Double.parseDouble(displayLabel.getText());
-                            double result = Math.sqrt(number);
+                            double result = engine.squareRoot(number);
                             displayLabel.setText(removeZeroDecimal(result));
                         }
                     }

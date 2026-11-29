@@ -159,7 +159,7 @@ public class Calculator {
                         else if (buttonValue.equals("√")) {
                             double number = Double.parseDouble(displayLabel.getText());
                             double result = Math.sqrt(number);
-                            displayLabel.setText(String.valueOf(result));
+                            displayLabel.setText(removeZeroDecimal(result));
                         }
                     }
 

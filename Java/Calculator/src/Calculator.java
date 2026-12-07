@@ -103,28 +103,29 @@ public class Calculator {
                     // ÷, ×, -, +, =
                     if (Arrays.asList(rightSymbols).contains(buttonValue)) {
                         if (buttonValue.equals("=")) {
-                            if (A != null) {
-                                try {
-                                    B = displayLabel.getText();
-                                    double numA = Double.parseDouble(A);
-                                    double numB = Double.parseDouble(B);
+                            if (operator == null) {
+                                return;
+                            }                           
+                            try {
+                                B = displayLabel.getText();
+                                double numA = Double.parseDouble(A);
+                                double numB = Double.parseDouble(B);
 
-                                    // Calculate the result using the engine instance
-                                    double result = engine.calculate(numA, operator, numB);
+                                // Calculate the result using the engine instance
+                                double result = engine.calculate(numA, operator, numB);
 
-                                    displayLabel.setText(removeZeroDecimal(result));
+                                displayLabel.setText(removeZeroDecimal(result));
 
-                                    clearAll();   
-                                } catch (ArithmeticException ex) {
-                                    JOptionPane.showMessageDialog(
-                                        frame,
-                                        ex.getMessage(),
-                                        "Calculation Error",
-                                        JOptionPane.ERROR_MESSAGE
-                                    );
-                                    clearAll();
-                                    displayLabel.setText("0");
-                                }
+                                clearAll();   
+                            } catch (ArithmeticException ex) {
+                                JOptionPane.showMessageDialog(
+                                    frame,
+                                    ex.getMessage(),
+                                    "Calculation Error",
+                                    JOptionPane.ERROR_MESSAGE
+                                );
+                                clearAll();
+                                displayLabel.setText("0");
                             }
                         }
                         else if ("+-×÷".contains(buttonValue)) {
@@ -208,7 +209,6 @@ public class Calculator {
                             }
                         }
                     }
-
                 }
             });
         }

@@ -104,16 +104,25 @@ public class Calculator {
                     if (Arrays.asList(rightSymbols).contains(buttonValue)) {
                         if (buttonValue.equals("=")) {
                             if (A != null) {
-                                B = displayLabel.getText();
-                                double numA = Double.parseDouble(A);
-                                double numB = Double.parseDouble(B);
+                                try {
+                                    B = displayLabel.getText();
+                                    double numA = Double.parseDouble(A);
+                                    double numB = Double.parseDouble(B);
 
-                                // Calculate the result using the engine instance
-                                double result = engine.calculte(numA, operator, numB);
+                                    // Calculate the result using the engine instance
+                                    double result = engine.calculate(numA, operator, numB);
 
-                                displayLabel.setText(removeZeroDecimal(result));
+                                    displayLabel.setText(removeZeroDecimal(result));
 
-                                clearAll();
+                                    clearAll();   
+                                } catch (ArithmeticException ex) {
+                                    JOptionPane.showMessageDialog(
+                                        frame,
+                                        ex.getMessage(),
+                                        "Calculation Error",
+                                        JOptionPane.ERROR_MESSAGE
+                                    );
+                                }
                             }
                         }
                         else if ("+-×÷".contains(buttonValue)) {
@@ -158,9 +167,18 @@ public class Calculator {
                         }
                         // Implementation of the square root operation
                         else if (buttonValue.equals("√")) {
-                            double number = Double.parseDouble(displayLabel.getText());
-                            double result = engine.squareRoot(number);
-                            displayLabel.setText(removeZeroDecimal(result));
+                            try {
+                                double number = Double.parseDouble(displayLabel.getText());
+                                double result = engine.squareRoot(number);
+                                displayLabel.setText(removeZeroDecimal(result));  
+                            } catch (ArithmeticException ex) {
+                                JOptionPane.showMessageDialog(
+                                    frame,
+                                    ex.getMessage(),
+                                    "Calculation Error",
+                                    JOptionPane.ERROR_MESSAGE
+                                );
+                            }
                         }
                     }
 

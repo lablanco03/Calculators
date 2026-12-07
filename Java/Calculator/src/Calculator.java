@@ -122,6 +122,8 @@ public class Calculator {
                                         "Calculation Error",
                                         JOptionPane.ERROR_MESSAGE
                                     );
+                                    clearAll();
+                                    displayLabel.setText("0");
                                 }
                             }
                         }
@@ -178,6 +180,8 @@ public class Calculator {
                                     "Calculation Error",
                                     JOptionPane.ERROR_MESSAGE
                                 );
+                                clearAll();
+                                displayLabel.setText("0");
                             }
                         }
                     }

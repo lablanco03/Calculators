@@ -143,14 +143,37 @@ public class Calculator {
                             displayLabel.setText("0");
                         }
                         else if (buttonValue.equals("+/-")) {
-                            double numDisplay = Double.parseDouble(displayLabel.getText());
-                            double result = engine.changeSign(numDisplay);
-                            displayLabel.setText(removeZeroDecimal(result));
+                            try {
+                                double numDisplay = Double.parseDouble(displayLabel.getText());
+                                double result = engine.changeSign(numDisplay);
+                                displayLabel.setText(removeZeroDecimal(result));
+  
+                            } catch (ArithmeticException ex) {
+                                JOptionPane.showMessageDialog(
+                                    frame,
+                                    ex.getMessage(),
+                                    "Calculation Error",
+                                    JOptionPane.ERROR_MESSAGE
+                                );
+                                clearAll();
+                                displayLabel.setText("0");
+                            }
                         }
                         else if (buttonValue.equals("%")) {
-                            double numDisplay = Double.parseDouble(displayLabel.getText());
-                            double result = engine.percentage(numDisplay);
-                            displayLabel.setText(removeZeroDecimal(result));
+                            try {
+                                double numDisplay = Double.parseDouble(displayLabel.getText());
+                                double result = engine.percentage(numDisplay);
+                                displayLabel.setText(removeZeroDecimal(result));  
+                            } catch (ArithmeticException ex) {
+                                JOptionPane.showMessageDialog(
+                                    frame,
+                                    ex.getMessage(),
+                                    "Calculation Error",
+                                    JOptionPane.ERROR_MESSAGE
+                                );
+                                clearAll();
+                                displayLabel.setText("0");
+                            }
                         }
                     }
                     else { // Digits or "."
@@ -188,9 +211,9 @@ public class Calculator {
 
                 }
             });
-            // Display the window after initializing all components
-            frame.setVisible(true);
         }
+        // Display the window after initializing all components
+        frame.setVisible(true);
     }
 
     // Resets the operation variables to zero and null

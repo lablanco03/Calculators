@@ -5,7 +5,7 @@ Welcome! This repository is a personal workspace dedicated to practicing program
 ## Repository Structure
 Each folder contains an independent calculator project with its own specific documentation and implementation details:
 
-- **[Java/Calculator](./Java/Calculator):** Desktop UI calculator built with Java Swing. (Status: java-v1.1.0**)
+- **[Java/Calculator](./Java/Calculator):** Desktop UI calculator built with Java Swing. (Status: java-v1.1.0)
 - **Python/Calculator:** Planned upcoming project. (Status: *Pending*)
 - **JavaScript/Calculator:** Planned upcoming project. (Status: *Pending*)
 
